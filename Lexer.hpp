@@ -1,3 +1,5 @@
+#pragma once
+#include "AST.hpp"
 #include <iostream>
 #include <vector>
 #include <cctype>
@@ -102,10 +104,10 @@ private:
         }
         if( pos >= source.size()){
             throw runtime_error("Unterminated string");
-            pos++;
-            return { tokenType:: String, source.substr(start, pos - start)};
+            
         }
-
+        pos++;
+        return { tokenType:: String, source.substr(start, pos - start)};
     }
 
     token parseNumber() {
@@ -135,8 +137,4 @@ private:
         throw runtime_error("Unknown Keyword");
     }
     
-};
-
-class Parser{
-
 };
